@@ -59,12 +59,15 @@ def HasFullTorsionAction (E : WeierstrassCurve ℚ) (p : ℕ) : Prop :=
   ∀ f : T ≃+ T, ∃ σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ,
     ∀ P : T, WeierstrassCurve.Affine.Point.map (W' := E) σ.toAlgHom P.val = (f P).val
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **Serre's uniformity question over $\mathbb{Q}$** [Ser72, Lem17]: is there a bound
 $C$ such that every non-CM elliptic curve over $\mathbb{Q}$ has surjective mod-$p$
 Galois representation for every prime $p > C$?
 -/
-@[category research open, question, AMS 11 14]
+@[category research solved, question, AMS 11 14,
+  formal_proof using lean4 at
+    "https://github.com/Magicalliuning/serre-uniformity-lean/blob/ab07e9344418ff51ea56057975e47ea3a3ea4362/SerreUniformity/Target.lean#L6-L9"]
 theorem serre_uniformity :
     ∃ C : ℕ, ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic], E.j ∉ cmJInvariants →
       ∀ p : ℕ, p.Prime → C < p → HasFullTorsionAction E p := by
