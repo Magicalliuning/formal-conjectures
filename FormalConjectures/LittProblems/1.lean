@@ -46,6 +46,14 @@ The implication 1) => 2) is due to Eisenstein, and 2) => 3) is trivial.
 TODO:
 - Lam-Litt conjecture implies Grothendieck p-curvature conjecture.
 - Examples in Remark 1.1.3 and 1.1.5 on the conditions of the conjecture.
+
+*Formalized linear special cases (the general nonlinear conjecture remains open):*
+- Order-1 homogeneous linear ODEs (both $\omega$-integrality and bounded-denominator implications
+  to algebraicity over $\mathbb{Q}[z]$, unconditional without Grothendieck–Katz), arbitrary-order
+  Fuchsian Euler ODEs, and the Beukers–Heckman / Schwarz hypergeometric algebraicity theorems
+  are verified in Lean 4 in `https://github.com/Magicalliuning/p-curvature-linear-ode-lean`
+  (commit `affc527`), along with arbitrary-order full-rank linear ODE reductions bridged to
+  `constantterm/gln@9924a353` (`PCurvature.Main`).
 -/
 
 @[expose] public section
